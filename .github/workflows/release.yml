@@ -1,0 +1,74 @@
+name: Build & Publish Release APKs
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to attach APKs to (e.g. v2.5.0)'
+        required: true
+        default: 'v2.5.0'
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Determine release tag
+        id: tag
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "name=${{ inputs.tag }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "name=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ steps.tag.outputs.name }}
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Accept Android SDK licenses
+        run: |
+          yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
+
+      - name: Build ARM64 and ARM32 Release APKs
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon --stacktrace
+
+      - name: List generated APKs
+        run: ls -lh app/build/outputs/apk/release/
+
+      - name: Upload ARM64 and ARM32 APKs to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.tag.outputs.name }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" \
+              app/build/outputs/apk/release/Play-Everythings-*-ARM64.apk \
+              app/build/outputs/apk/release/Play-Everythings-*-ARM32.apk \
+              --clobber
+          else
+            gh release create "$TAG" \
+              app/build/outputs/apk/release/Play-Everythings-*-ARM64.apk \
+              app/build/outputs/apk/release/Play-Everythings-*-ARM32.apk \
+              --title "Play Everythings ${TAG} (ARM64 & ARM32)" \
+              --generate-notes
+          fi

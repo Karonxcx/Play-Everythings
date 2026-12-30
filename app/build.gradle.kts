@@ -1,3 +1,6 @@
+import com.android.build.OutputFile
+import com.android.build.gradle.internal.api.BaseVariantOutputImpl
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -14,9 +17,26 @@ android {
         targetSdk = 35
         versionCode = 7
         versionName = "2.5.0"
+    }
 
-        ndk {
-            abiFilters += "arm64-v8a"
+    splits {
+        abi {
+            isEnable = true
+            reset()
+            include("armeabi-v7a", "arm64-v8a")
+            isUniversalApk = false
+        }
+    }
+
+    signingConfigs {
+        val ksPath = System.getenv("KEYSTORE_FILE")
+        if (!ksPath.isNullOrBlank() && file(ksPath).exists()) {
+            create("release") {
+                storeFile = file(ksPath)
+                storePassword = System.getenv("KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("KEY_ALIAS")
+                keyPassword = System.getenv("KEY_PASSWORD")
+            }
         }
     }
 
@@ -24,6 +44,8 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
+            signingConfig = signingConfigs.findByName("release")
+                ?: signingConfigs.getByName("debug")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -51,6 +73,26 @@ android {
         jniLibs {
             useLegacyPackaging = false
         }
+    }
+
+    applicationVariants.all {
+        val variant = this
+        val shortVersion = variant.versionName.removeSuffix(".0")
+        outputs
+            .map { it as BaseVariantOutputImpl }
+            .forEach { output ->
+                val abi = output.getFilter(OutputFile.ABI)
+                val archTag = when (abi) {
+                    "arm64-v8a" -> "ARM64"
+                    "armeabi-v7a" -> "ARM32"
+                    else -> abi ?: "UNIVERSAL"
+                }
+                output.outputFileName = if (variant.buildType.name == "release") {
+                    "Play-Everythings-$shortVersion-$archTag.apk"
+                } else {
+                    "Play-Everythings-$shortVersion-$archTag-debug.apk"
+                }
+            }
     }
 }
 

@@ -7,11 +7,11 @@ Il prend en charge la lecture de votre médiathèque vidéo locale, les fichiers
 
 ## Téléchargement (Release)
 
-La version compilée prête à installer est disponible dans l'onglet **Releases** :
+Les versions compilées prêtes à installer sont disponibles dans l'onglet **Releases** :
 
 - **Version :** `v2.5.0` (`versionCode = 7`)
-- **Fichier :** `Play-Everythings-2.5-ARM64.apk`
-- **Architecture :** `arm64-v8a` (64 bits)
+- **64 bits (appareils récents) :** `Play-Everythings-2.5-ARM64.apk` (`arm64-v8a`)
+- **32 bits (appareils anciens / entrée de gamme) :** `Play-Everythings-2.5-ARM32.apk` (`armeabi-v7a`)
 - **Compatibilité :** Android 7.0+ (API 24 à 35)
 
 ---
@@ -107,7 +107,7 @@ app/src/main/
 | Gradle | `8.11.1` (wrapper inclus) |
 | SDK | `compileSdk = 35`, `targetSdk = 35`, `minSdk = 24` |
 | JVM Target | Java `17` |
-| ABI cible | `arm64-v8a` |
+| ABIs cibles | `arm64-v8a` (64 bits), `armeabi-v7a` (32 bits) |
 
 ---
 
@@ -124,14 +124,18 @@ app/src/main/
 git clone https://github.com/Karonxcx/Play-Everythings.git
 cd Play-Everythings
 
-# Compiler l'APK Debug
+# Compiler les APK Debug (ARM64 et ARM32)
 ./gradlew assembleDebug
 
-# Compiler l'APK Release (minifié avec R8)
+# Compiler les APK Release (minifiés avec R8 — génère ARM64 et ARM32)
 ./gradlew assembleRelease
 ```
 
-Les APK générés se trouvent dans `app/build/outputs/apk/debug/` et `app/build/outputs/apk/release/`.
+La commande `assembleRelease` génère automatiquement les deux variantes dans `app/build/outputs/apk/release/` :
+- `Play-Everythings-2.5-ARM64.apk` (**64 bits** — `arm64-v8a`)
+- `Play-Everythings-2.5-ARM32.apk` (**32 bits** — `armeabi-v7a`)
+
+Les variantes Debug correspondantes (`*-debug.apk`) sont générées dans `app/build/outputs/apk/debug/`.
 
 ---
 
