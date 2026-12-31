@@ -29,3 +29,8 @@ Release APKs are generated for `arm64-v8a` and `armeabi-v7a`. GitHub Actions bui
 - `app/src/main/java/`: Kotlin application source.
 - `app/src/main/res/`: Android resources.
 - `gradle/`: Gradle wrapper configuration.
+
+
+## Developer
+
+**Karonxcx** — [GitHub profile](https://github.com/Karonxcx).
