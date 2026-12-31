@@ -23,7 +23,7 @@ Download the ARM64 or ARM32 APK from [GitHub Releases](https://github.com/Karonx
 ./gradlew assembleDebug
 ./gradlew assembleRelease
 ```
-Release APKs are generated for `arm64-v8a` and `armeabi-v7a`. GitHub Actions builds both variants on pushes and pull requests.
+Release APKs are generated for `arm64-v8a` and `armeabi-v7a`. Build and test both ABI variants locally before publishing a release.
 
 ## Repository layout
 - `app/src/main/java/`: Kotlin application source.
