@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">PLAY EVERYTHINGS</string>
+    <string name="developer_name">Karonxcx</string>
+    <string name="app_description">A modern Android video player with a local media library, network streaming, subtitle support and customizable playback controls.</string>
 </resources>
