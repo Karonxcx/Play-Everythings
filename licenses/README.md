@@ -13,6 +13,7 @@ This directory records the licenses of third-party libraries used by Play Everyt
 ## Included license texts
 
 - [GNU Lesser General Public License 2.1](LGPL-2.1.txt) — LibVLC Android.
+- [Apache License 2.0](Apache-2.0.txt) — AndroidX, Jetpack Compose and Kotlin ecosystem dependencies.
 
 ## Distribution note
 
