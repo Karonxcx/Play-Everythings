@@ -34,3 +34,12 @@ Release APKs are generated for `arm64-v8a` and `armeabi-v7a`. Build and test bot
 ## Developer
 
 **Karonxcx** — [GitHub profile](https://github.com/Karonxcx).
+
+
+## Languages
+
+Application language resources remain multilingual. Project documentation, repository presentation and release notes are maintained in English.
+
+## Licensing
+
+The original Play Everythings source is released under the [MIT License](LICENSE). Third-party libraries retain their own licenses; see [Third-Party Notices](licenses/README.md) and the license texts in `licenses/`. The root MIT License does not relicense LibVLC or other bundled dependencies.
