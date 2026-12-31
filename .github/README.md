@@ -1,5 +1,36 @@
-# .Github
+# Play Everythings 2.5.0
 
-Contains repository automation and GitHub project configuration.
+Play Everythings is an Android video player built with Kotlin, Jetpack Compose Material 3 and LibVLC.
 
-See the [main project README](../../README.md) for setup and build instructions.
+## Features
+- Local video library with folders, search, sorting, favorites and playback history.
+- External file opening and network streams: HTTP(S), HLS, DASH, RTSP and RTMP.
+- Hardware/software decoding, playback speed, aspect ratio and gesture controls.
+- Pinch zoom and pan, brightness/volume gestures and seek gestures.
+- Local subtitle files and online subtitle search through OpenSubtitles.
+- Subtitle/audio track selection and synchronization.
+- Adaptive dark themes and configurable network buffering.
+
+## Requirements
+- Android 7.0 or later (API 24+).
+- JDK 17 and Android SDK platform 35 to build from source.
+
+## Install
+Download the ARM64 or ARM32 APK from [GitHub Releases](https://github.com/Karonxcx/Play-Everythings/releases/latest). Choose ARM64 for most modern Android devices; use ARM32 only for compatible 32-bit devices.
+
+## Build
+```bash
+./gradlew assembleDebug
+./gradlew assembleRelease
+```
+Release APKs are generated for `arm64-v8a` and `armeabi-v7a`. GitHub Actions builds both variants on pushes and pull requests.
+
+## Repository layout
+- `app/src/main/java/`: Kotlin application source.
+- `app/src/main/res/`: Android resources.
+- `gradle/`: Gradle wrapper configuration.
+
+
+## Developer
+
+**Karonxcx** — [GitHub profile](https://github.com/Karonxcx).
