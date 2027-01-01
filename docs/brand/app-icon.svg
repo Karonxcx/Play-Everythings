@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" role="img" aria-label="Play Everythings">
+  <defs>
+    <linearGradient id="play" x1="42" y1="33" x2="74" y2="75" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#00e5ff"/>
+      <stop offset=".5" stop-color="#7c4dff"/>
+      <stop offset="1" stop-color="#ff2e93"/>
+    </linearGradient>
+  </defs>
+  <rect width="108" height="108" rx="22" fill="#0a0c12"/>
+  <path d="M42 33 L74 54 L42 75 Z" fill="none" stroke="url(#play)" stroke-width="4.5" stroke-linejoin="round"/>
+</svg>
