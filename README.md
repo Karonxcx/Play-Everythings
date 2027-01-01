@@ -53,3 +53,7 @@ Application language resources remain multilingual. Project documentation, repos
 ## Licensing
 
 The original Play Everythings source is released under the [MIT License](LICENSE). Third-party libraries retain their own licenses; see [Third-Party Notices](licenses/README.md) and the license texts in `licenses/`. The root MIT License does not relicense LibVLC or other bundled dependencies.
+
+## Contributing and project guide
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for reporting issues and submitting changes, and the [project guide](docs/PROJECT_GUIDE.md) for usage and development notes.
