@@ -4,7 +4,7 @@
 
 <h1 align="center">Play Everythings 2.5.0</h1>
 
-<p align="center"><strong>Lecteur vidéo Android</strong></p>
+<p align="center"><strong>Android video player</strong></p>
 
 <p align="center"><code>Android 7+</code> &nbsp;·&nbsp; <code>MIT</code> &nbsp;·&nbsp; <a href="https://github.com/Karonxcx/Play-Everythings/releases">Releases</a></p>
 
