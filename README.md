@@ -1,4 +1,14 @@
-# Play Everythings 2.5.0
+<p align="center">
+  <img src="docs/brand/app-icon.svg" alt="Play Everythings 2.5.0" width="220" />
+</p>
+
+<h1 align="center">Play Everythings 2.5.0</h1>
+
+<p align="center"><strong>Lecteur vidéo Android</strong></p>
+
+<p align="center"><code>Android 7+</code> &nbsp;·&nbsp; <code>MIT</code> &nbsp;·&nbsp; <a href="https://github.com/Karonxcx/Play-Everythings/releases">Releases</a></p>
+
+---
 
 Play Everythings is an Android video player built with Kotlin, Jetpack Compose Material 3 and LibVLC.
 
